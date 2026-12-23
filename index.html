@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HYDRISSE</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a15c;
+      --white: #ffffff;
+      --dark: #111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      color: var(--dark);
+      background: #f8f8f8;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 64px;
+      background: white;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 36px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      font-weight: 600;
+      color: #222;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #contador-cesta {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: var(--gold);
+      color: white;
+      font-size: 11px;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main {
+      margin-top: 100px;
+    }
+
+    .hero-wrap {
+      width: 100%;
+      background: white;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-inner {
+      position: absolute;
+      right: 72px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #222;
+      z-index: 2;
+      text-align: right;
+      max-width: 500px;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 28px;
+      background: #000;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .hero-actions {
+      text-align: center;
+    }
+
+    .site-logo {
+      height: 70px;
+      width: auto;
+      cursor: pointer;
+    }
+
+    section {
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    /* PRODUCTOS */
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+      padding: 40px;
+    }
+
+    .producto-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 16px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .producto-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .producto-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .producto-card h3 {
+      font-size: 18px;
+      margin: 8px 0;
+      min-height: 48px;
+    }
+
+    .producto-card .precio {
+      font-weight: bold;
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    .producto-card button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: var(--gold);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .producto-card button:hover {
+      background: #a97f42;
+    }
+
+    /* CUESTIONARIO */
+    #cuestionario {
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: calc(100vh - 100px);
+      background: url("/static/IMG_FONDO_FORM.jpg") no-repeat center center/cover;
+      position: relative;
+      padding: 140px 40px 40px;
+    }
+
+    #cuestionario.active {
+      display: flex;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .form-container h2 {
+      font-family: "Playfair Display", serif;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .question {
+      margin-bottom: 20px;
+    }
+
+    .question p {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .question label {
+      display: block;
+      margin: 6px 0;
+    }
+
+    #formCuestionario button {
+      padding: 12px 24px;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    /* POPUPS */
+    #popup-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    #popup-container .popup-content {
+      background: #fff;
+      padding: 40px 60px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .spinner {
+      border: 4px solid #eee;
+      border-top: 4px solid var(--gold);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      margin: 20px auto;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="logo" onclick="mostrarSeccion('home')">HYDRISSE</div>
+    <nav>
+      <a onclick="mostrarSeccion('comprar')">PRODUCTOS</a>
+      <a onclick="mostrarSeccion('tratamientos')">TRATAMIENTOS</a>
+      <a onclick="mostrarSeccion('historia')">NUESTRA HISTORIA</a>
+      <a onclick="mostrarSeccion('cesta')">CESTA <span id="contador-cesta">0</span></a>
+    </nav>
+    <div>
+      <img class="site-logo" src="/static/LOGO.jpg" alt="Logo" onclick="mostrarSeccion('home')" />
+    </div>
+  </header>
+  <main>
+    <section id="home" class="active">
+      <div class="hero-wrap">
+        <div class="hero">
+          <img class="hero-img" src="/static/IMG1.jpg" alt="Mujer con cabello rizado" />
+          <div class="hero-inner">
+            <h2 class="hero-title">Descúbrete a ti misma</h2>
+            <p class="hero-desc">Dentro de ti existe una fuerza única, un brillo propio que merece ser descubierto. No se trata de cambiar quién eres, sino de redescubrir lo que siempre ha estado ahí: tu autenticidad, tu confianza y tu poder. Atrévete a mirarte con otros ojos, a cuidar de ti y a celebrar cada parte de tu esencia. Descubrirte a ti misma es el primer paso hacia la mejor versión de ti.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" onclick="mostrarSeccion('cuestionario')">Descúbrete</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comprar">
+      <div id="productos-container" class="productos-grid"></div>
+    </section>
+    <section id="tratamientos" style="padding: 60px 24px; background: #f8f8f8;">
+  <div style="max-width: 1100px; margin: 0 auto; display: grid; gap: 28px;">
+
+    <div style="background: #fdecef; border-radius: 18px; padding: 40px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 40px; margin-bottom: 16px; text-align: center;">
+        TRATAMIENTOS
+      </h2>
+      <p style="font-size: 16px; line-height: 1.9; text-align: center; max-width: 800px; margin: 0 auto;">
+        En Hydrisse ofrecemos tratamientos personalizados para cuidar tu cabello según sus necesidades.
+        Cada rutina está enfocada en mejorar la salud capilar, recuperar el equilibrio y potenciar su belleza natural.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start;">
+
+      <!-- Cabello seco o dañado -->
+      <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px;">
+          <strong>Cabello seco o dañado</strong>
+        </h3>
+        <p style="font-size: 18px; font-weight: 600; margin-bottom: 18px;">✨ Hidratación y reparación profunda</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Mascarillas nutritivas</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Botox capilar</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 18px;">• Olaplex</p>
+        <p style="font-size: 16px; line-height: 1.8; font-weight: 600; margin-bottom: 22px;">
+          👉 Recupera brillo y suavidad
+        </p>
+        <img src="/static/cabello_seco.jpg" alt="Tratamiento para cabello seco o dañado"
+          style="width: 100%; border-radius: 16px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+      </div>
+
+      <!-- Cabello graso -->
+      <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px;">
+          <strong>Cabello graso</strong>
+        </h3>
+        <p style="font-size: 18px; font-weight: 600; margin-bottom: 18px;">✨ Equilibrio y limpieza</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Champú seborregulador</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Peeling capilar</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 18px;">• Terapias détox</p>
+        <p style="font-size: 16px; line-height: 1.8; font-weight: 600; margin-bottom: 22px;">
+          👉 Controla el exceso de grasa
+        </p>
+        <img src="/static/cabello_graso.jpg" alt="Tratamiento para cabello graso"
+          style="width: 100%; border-radius: 16px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+      </div>
+
+      <!-- Cabello rizado u ondulado -->
+      <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px;">
+          <strong>Cabello rizado u ondulado</strong>
+        </h3>
+        <p style="font-size: 18px; font-weight: 600; margin-bottom: 18px;">✨ Definición e hidratación</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Método Curly</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Hidratación profunda</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 18px;">• Control del frizz</p>
+        <p style="font-size: 16px; line-height: 1.8; font-weight: 600; margin-bottom: 22px;">
+          👉 Rizos más definidos y naturales
+        </p>
+        <img src="/static/cabello_rizado.jpg" alt="Tratamiento para cabello rizado u ondulado"
+          style="width: 100%; border-radius: 16px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+      </div>
+
+      <!-- Cabello fino o liso -->
+      <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px;">
+          <strong>Cabello fino o liso</strong>
+        </h3>
+        <p style="font-size: 18px; font-weight: 600; margin-bottom: 18px;">✨ Volumen y fortalecimiento</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Tratamientos con biotina</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Ampollas capilares</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 18px;">• Estimulación capilar</p>
+        <p style="font-size: 16px; line-height: 1.8; font-weight: 600; margin-bottom: 22px;">
+          👉 Más cuerpo y resistencia
+        </p>
+        <img src="/static/cabello_fino.jpg" alt="Tratamiento para cabello fino o liso"
+          style="width: 100%; border-radius: 16px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+      </div>
+
+      <!-- Cabello teñido o decolorado -->
+      <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px;">
+          <strong>Cabello teñido o decolorado</strong>
+        </h3>
+        <p style="font-size: 18px; font-weight: 600; margin-bottom: 18px;">✨ Protección y reparación</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Tratamientos post-químicos</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Hidratación intensiva</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 18px;">• Protección del color</p>
+        <p style="font-size: 16px; line-height: 1.8; font-weight: 600; margin-bottom: 22px;">
+          👉 Color más duradero y brillante
+        </p>
+        <img src="/static/cabello_tenido.jpg" alt="Tratamiento para cabello teñido o decolorado"
+          style="width: 100%; border-radius: 16px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+      </div>
+
+      <!-- Caída del cabello -->
+      <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px;">
+          <strong>Caída del cabello</strong>
+        </h3>
+        <p style="font-size: 18px; font-weight: 600; margin-bottom: 18px;">✨ Estimulación y crecimiento</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Mesoterapia capilar</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">• Tratamientos con biotina</p>
+        <p style="font-size: 15px; line-height: 1.9; margin-bottom: 18px;">• Plasma capilar</p>
+        <p style="font-size: 16px; line-height: 1.8; font-weight: 600; margin-bottom: 22px;">
+          👉 Frena la caída y fortalece el cabello
+        </p>
+        <img src="/static/caida_cabello.jpg" alt="Tratamiento para caída del cabello"
+          style="width: 100%; border-radius: 16px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+      </div>
+
+    </div>
+  </div>
+</section>
+    <section id="historia" style="padding: 60px 24px; background: #f8f8f8;">
+      <div style="max-width: 1100px; margin: 0 auto; display: grid; gap: 28px;">
+        <div style="background: #fdecef; border-radius: 18px; padding: 40px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+          <h2 style="font-family: 'Playfair Display', serif; font-size: 40px; margin-bottom: 24px; text-align: center;">NUESTRA HISTORIA</h2>
+          <p style="font-size: 16px; line-height: 1.9; margin-bottom: 18px;">Hydrisse nace de algo muy simple, pero muy poderoso: la pasión por el cuidado del cabello.</p>
+          <p style="font-size: 16px; line-height: 1.9; margin-bottom: 18px;">Detrás de este proyecto estoy yo, María Dolores, una joven con ilusión por emprender y con un objetivo claro: crear un espacio donde el cabello no sea solo estética, sino también salud, bienestar y confianza.</p>
+          <p style="font-size: 16px; line-height: 1.9; margin-bottom: 18px;">Desde el principio tuve claro que Hydrisse debía ser diferente. No quería una tienda más, sino un lugar cercano, donde cada persona se sienta escuchada, comprendida y asesorada de forma profesional.</p>
+          <p style="font-size: 16px; line-height: 1.9;">Mi formación en gestión, organización y atención al cliente me ha permitido construir este proyecto con bases sólidas, pero sobre todo con dedicación, empatía y ganas constantes de seguir aprendiendo.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+          <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px;">MÁS QUE CABELLO</h3>
+            <p style="font-size: 15px; line-height: 1.8; margin-bottom: 16px;">En Hydrisse creemos que cada cabello cuenta una historia.</p>
+            <p style="font-size: 15px; line-height: 1.8; margin-bottom: 16px;">Por eso, trabajamos para ofrecer soluciones personalizadas según las necesidades de cada persona:</p>
+            <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">Tratamientos especializados</p>
+            <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">Productos de alta calidad</p>
+            <p style="font-size: 15px; line-height: 1.9; margin-bottom: 16px;">Opciones sostenibles y respetuosas con el medio ambiente 🌿</p>
+            <p style="font-size: 15px; line-height: 1.8; margin-bottom: 16px;">Nuestro objetivo no es solo mejorar tu cabello, sino ayudarte a sentirte mejor contigo mismo/a.</p>
+            <p style="font-size: 15px; line-height: 1.8; margin-bottom: 10px;">Hydrisse combina lo mejor de dos mundos:</p>
+            <p style="font-size: 15px; line-height: 1.9; margin-bottom: 8px;">💻 Una experiencia digital, con recomendaciones personalizadas</p>
+            <p style="font-size: 15px; line-height: 1.9;">🤝 Un trato cercano, profesional y de confianza</p>
+          </div>
+
+          <div style="display: grid; gap: 24px;">
+            <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+              <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px;">¿QUÉ HACEMOS?</h3>
+              <p style="font-size: 15px; line-height: 1.9; margin-bottom: 10px;">✔ Tratamientos capilares personalizados</p>
+              <p style="font-size: 15px; line-height: 1.9; margin-bottom: 10px;">✔ Productos de alta calidad</p>
+              <p style="font-size: 15px; line-height: 1.9; margin-bottom: 14px;">✔ Asesoramiento profesional</p>
+              <p style="font-size: 16px; line-height: 1.8; font-weight: 600;">✨ Soluciones reales para cada tipo de cabello</p>
+            </div>
+
+            <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+              <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px;">NUESTROS VALORES</h3>
+              <p style="font-size: 15px; line-height: 1.9; margin-bottom: 10px;">💜 Cercanía</p>
+              <p style="font-size: 15px; line-height: 1.9; margin-bottom: 10px;">🌿 Sostenibilidad</p>
+              <p style="font-size: 15px; line-height: 1.9; margin-bottom: 10px;">💎 Calidad</p>
+              <p style="font-size: 15px; line-height: 1.9;">🤝 Confianza</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: #fdecef; border-radius: 18px; padding: 32px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 18px; text-align: center;">Nos encontramos en...</h3>
+          <p style="font-size: 15px; line-height: 1.9; margin-bottom: 20px; text-align: center;">Ciutat Vella, Ramblas, Barcelona</p>
+          <div style="width: 100%; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+            <iframe
+              src="https://www.google.com/maps?q=Carrer+de+Francesc+Pujols,+6-4,+Ciutat+Vella,+08002+Barcelona&output=embed"
+              width="100%"
+              height="420"
+              style="border:0; display:block;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="cesta"></section>
+
+    <!-- CUESTIONARIO -->
+    <section id="cuestionario">
+      <div class="form-container">
+        <h2>Cuestionario de Tratamiento Capilar</h2>
+        <form id="formCuestionario">
+          <div class="question">
+            <p>1. ¿Cómo describirías la raíz de tu cabello?</p>
+            <label><input type="radio" name="q1" required> Muy grasa, se ensucia rápido</label>
+            <label><input type="radio" name="q1"> Normal</label>
+            <label><input type="radio" name="q1"> Seca</label>
+          </div>
+          <div class="question">
+            <p>2. ¿Cómo sientes el largo y las puntas de tu pelo?</p>
+            <label><input type="radio" name="q2" required> Secas y quebradizas</label>
+            <label><input type="radio" name="q2"> Normales</label>
+            <label><input type="radio" name="q2"> Grasas</label>
+          </div>
+          <div class="question">
+            <p>3. ¿Qué textura predomina en tu cabello?</p>
+            <label><input type="radio" name="q3" required> Fino y lacio</label>
+            <label><input type="radio" name="q3"> Ondulado o rizado</label>
+            <label><input type="radio" name="q3"> Grueso y con mucho volumen</label>
+          </div>
+          <div class="question">
+            <p>4. ¿Sueles teñirlo o someterlo a tratamientos químicos?</p>
+            <label><input type="radio" name="q4" required> Sí, con frecuencia</label>
+            <label><input type="radio" name="q4"> Algunas veces</label>
+            <label><input type="radio" name="q4"> No</label>
+          </div>
+          <div class="question">
+            <p>5. ¿Cuál es tu principal preocupación actual?</p>
+            <label><input type="radio" name="q5" required> Controlar el exceso de grasa</label>
+            <label><input type="radio" name="q5"> Recuperar hidratación y suavidad</label>
+            <label><input type="radio" name="q5"> Evitar la caída y fortalecerlo</label>
+            <label><input type="radio" name="q5"> Mantener el color y reparar daños</label>
+          </div>
+          <button type="submit">Enviar respuestas</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="popup-container" style="display:none;"></div>
+
+  <script>
+    let cesta = JSON.parse(localStorage.getItem("cesta")) || [];
+
+    function mostrarSeccion(id) {
+      document.querySelectorAll("main section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (id === "comprar") cargarProductos();
+      if (id === "cesta") renderizarCesta();
+    }
+
+    const form = document.getElementById("formCuestionario");
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const mapRespuestas = (qName) => {
+        const opciones = form[qName];
+        for (let i = 0; i < opciones.length; i++) {
+          if (opciones[i].checked) return String.fromCharCode(97 + i); // a,b,c,d
+        }
+      };
+
+      const res = [
+        mapRespuestas("q1"),
+        mapRespuestas("q2"),
+        mapRespuestas("q3"),
+        mapRespuestas("q4"),
+        mapRespuestas("q5")
+      ];
+
+      // --- COMBINACIÓN 1 ---
+      if (res[0] === 'a' && res[1] === 'c' && res[2] === 'c' && res[3] === 'b' && res[4] === 'a') {
+        const popup = document.getElementById("popup-container");
+        popup.style.display = "flex";
+        popup.innerHTML = `
+          <div class="popup-content" style="
+            width: 80%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px 40px;
+          ">
+            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 15px; font-size: 24px;">
+              💛 Estos productos te recomendamos 💛
+            </h3>
+            <div id="productos-combinacion1"
+              style="
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                flex-wrap: nowrap;
+                gap: 32px;
+                margin-top: 25px;
+                width: 100%;
+              ">
+            </div>
+            <button id="btnHome"
+              style="margin-top:20px;padding:10px 20px;border:none;border-radius:20px;
+              background:var(--gold);color:white;font-weight:bold;cursor:pointer;">
+              Volver al Home
+            </button>
+          </div>
+        `;
+
+        // Llamada a la API de combinacion1
+        try {
+          const res = await fetch("http://127.0.0.1:8000/combinacion1");
+          const data = await res.json();
+          if (data.status === "success") {
+            const cont = document.getElementById("productos-combinacion1");
+            cont.innerHTML = "";
+            data.data.forEach(prod => {
+              const card = document.createElement("div");
+              card.classList.add("producto-card");
+              card.innerHTML = `
+                <img src="/${prod.url}" alt="${prod.nombre}">
+                <h3>${prod.nombre}</h3>
+                <div class="precio">${Number(prod.precio).toFixed(2)} €</div>
+                <button onclick="agregarACesta('${prod.nombre}', ${prod.precio}, '/${prod.url}')">
+                  Añadir a la cesta
+                </button>
+              `;
+              cont.appendChild(card);
+            });
+          } else {
+            document.getElementById("productos-combinacion1").innerHTML =
+              "<p>No se pudieron cargar los productos recomendados.</p>";
+          }
+        } catch (error) {
+          console.error("Error al cargar combinacion1:", error);
+          document.getElementById("productos-combinacion1").innerHTML =
+            "<p>Error al conectar con el servidor.</p>";
+        }
+
+        // Botón volver al home
+        document.getElementById("btnHome").addEventListener("click", () => {
+          popup.style.display = "none";
+          form.reset();
+          mostrarSeccion("home");
+        });
+
+        return;
+      } 
+      // --- COMBINACIÓN 2 ---
+      if (
+        res[0] === 'b' &&
+        res[1] === 'b' &&
+        (res[2] === 'a' || res[2] === 'b' || res[2] === 'c') &&
+        res[3] === 'b' &&
+        res[4] === 'b'
+      ){
+        const popup = document.getElementById("popup-container");
+        popup.style.display = "flex";
+        popup.innerHTML = `
+          <div class="popup-content" style="
+            width: 80%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px 40px;
+          ">
+            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 15px; font-size: 24px;">
+              💛 Estos productos te recomendamos 💛
+            </h3>
+            <div id="productos-combinacion2"
+              style="
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                flex-wrap: nowrap;
+                gap: 32px;
+                margin-top: 25px;
+                width: 100%;
+              ">
+            </div>
+            <button id="btnHome"
+              style="margin-top:20px;padding:10px 20px;border:none;border-radius:20px;
+              background:var(--gold);color:white;font-weight:bold;cursor:pointer;">
+              Volver al Home
+            </button>
+          </div>
+        `;
+
+        // Llamada a la API de combinacion2
+        try {
+          const res = await fetch("http://127.0.0.1:8000/combinacion2");
+          const data = await res.json();
+          if (data.status === "success") {
+            const cont = document.getElementById("productos-combinacion2");
+            cont.innerHTML = "";
+            data.data.forEach(prod => {
+              const card = document.createElement("div");
+              card.classList.add("producto-card");
+              card.innerHTML = `
+                <img src="/${prod.url}" alt="${prod.nombre}">
+                <h3>${prod.nombre}</h3>
+                <div class="precio">${Number(prod.precio).toFixed(2)} €</div>
+                <button onclick="agregarACesta('${prod.nombre}', ${prod.precio}, '/${prod.url}')">
+                  Añadir a la cesta
+                </button>
+              `;
+              cont.appendChild(card);
+            });
+          } else {
+            document.getElementById("productos-combinacion2").innerHTML =
+              "<p>No se pudieron cargar los productos recomendados.</p>";
+          }
+        } catch (error) {
+          console.error("Error al cargar combinacion2:", error);
+          document.getElementById("productos-combinacion2").innerHTML =
+            "<p>Error al conectar con el servidor.</p>";
+        }
+
+        // Botón volver al home
+        document.getElementById("btnHome").addEventListener("click", () => {
+          popup.style.display = "none";
+          form.reset();
+          mostrarSeccion("home");
+        });
+
+        return;
+      }
+      // --- COMBINACIÓN 4 ---
+      if (
+        (res[0] === 'a' || res[0] === 'b' || res[0] === 'c') &&
+        (res[1] === 'a' || res[1] === 'b' || res[1] === 'c') &&
+        (res[2] === 'a' || res[2] === 'b' || res[2] === 'c') &&
+        res[3] === 'a' &&
+        res[4] === 'd'
+      ){
+        const popup = document.getElementById("popup-container");
+        popup.style.display = "flex";
+        popup.innerHTML = `
+          <div class="popup-content" style="
+            width: 80%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px 40px;
+          ">
+            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 15px; font-size: 24px;">
+              💛 Estos productos te recomendamos 💛
+            </h3>
+            <div id="productos-combinacion4"
+              style="
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                flex-wrap: nowrap;
+                gap: 32px;
+                margin-top: 25px;
+                width: 100%;
+              ">
+            </div>
+            <button id="btnHome"
+              style="margin-top:20px;padding:10px 20px;border:none;border-radius:20px;
+              background:var(--gold);color:white;font-weight:bold;cursor:pointer;">
+              Volver al Home
+            </button>
+          </div>
+        `;
+
+        // Llamada a la API de combinacion4
+        try {
+          const res = await fetch("http://127.0.0.1:8000/combinacion4");
+          const data = await res.json();
+          if (data.status === "success") {
+            const cont = document.getElementById("productos-combinacion4");
+            cont.innerHTML = "";
+            data.data.forEach(prod => {
+              const card = document.createElement("div");
+              card.classList.add("producto-card");
+              card.innerHTML = `
+                <img src="/${prod.url}" alt="${prod.nombre}">
+                <h3>${prod.nombre}</h3>
+                <div class="precio">${Number(prod.precio).toFixed(2)} €</div>
+                <button onclick="agregarACesta('${prod.nombre}', ${prod.precio}, '/${prod.url}')">
+                  Añadir a la cesta
+                </button>
+              `;
+              cont.appendChild(card);
+            });
+          } else {
+            document.getElementById("productos-combinacion4").innerHTML =
+              "<p>No se pudieron cargar los productos recomendados.</p>";
+          }
+        } catch (error) {
+          console.error("Error al cargar combinacion4:", error);
+          document.getElementById("productos-combinacion4").innerHTML =
+            "<p>Error al conectar con el servidor.</p>";
+        }
+
+        // Botón volver al home
+        document.getElementById("btnHome").addEventListener("click", () => {
+          popup.style.display = "none";
+          form.reset();
+          mostrarSeccion("home");
+        });
+
+        return;
+      }
+      // --- COMBINACIÓN 3 ---
+      if (
+        res[0] === 'c' &&
+        res[1] === 'a' &&
+        (res[2] === 'a' || res[2] === 'b' || res[2] === 'c') &&
+        res[3] === 'c' &&
+        res[4] === 'c'
+      ){
+        const popup = document.getElementById("popup-container");
+        popup.style.display = "flex";
+        popup.innerHTML = `
+          <div class="popup-content" style="
+            width: 80%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px 40px;
+          ">
+            <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 15px; font-size: 24px;">
+              💛 Estos productos te recomendamos 💛
+            </h3>
+            <div id="productos-combinacion3"
+              style="
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                flex-wrap: nowrap;
+                gap: 32px;
+                margin-top: 25px;
+                width: 100%;
+              ">
+            </div>
+            <button id="btnHome"
+              style="margin-top:20px;padding:10px 20px;border:none;border-radius:20px;
+              background:var(--gold);color:white;font-weight:bold;cursor:pointer;">
+              Volver al Home
+            </button>
+          </div>
+        `;
+
+        // Llamada a la API de combinacion3
+        try {
+          const res = await fetch("http://127.0.0.1:8000/combinacion3");
+          const data = await res.json();
+          if (data.status === "success") {
+            const cont = document.getElementById("productos-combinacion3");
+            cont.innerHTML = "";
+            data.data.forEach(prod => {
+              const card = document.createElement("div");
+              card.classList.add("producto-card");
+              card.innerHTML = `
+                <img src="/${prod.url}" alt="${prod.nombre}">
+                <h3>${prod.nombre}</h3>
+                <div class="precio">${Number(prod.precio).toFixed(2)} €</div>
+                <button onclick="agregarACesta('${prod.nombre}', ${prod.precio}, '/${prod.url}')">
+                  Añadir a la cesta
+                </button>
+              `;
+              cont.appendChild(card);
+            });
+          } else {
+            document.getElementById("productos-combinacion3").innerHTML =
+              "<p>No se pudieron cargar los productos recomendados.</p>";
+          }
+        } catch (error) {
+          console.error("Error al cargar combinacion3:", error);
+          document.getElementById("productos-combinacion3").innerHTML =
+            "<p>Error al conectar con el servidor.</p>";
+        }
+
+        // Botón volver al home
+        document.getElementById("btnHome").addEventListener("click", () => {
+          popup.style.display = "none";
+          form.reset();
+          mostrarSeccion("home");
+        });
+
+        return;
+      }
+
+      // --- Mensaje genérico (para combinaciones distintas) ---
+      const popup = document.getElementById("popup-container");
+      popup.style.display = "flex";
+      popup.innerHTML = `<div class="popup-content"><h3>¡Respuestas enviadas correctamente!</h3></div>`;
+      setTimeout(() => {
+        popup.style.display = "none";
+        form.reset();
+        mostrarSeccion("home");
+      }, 2000);
+    });
+
+    // --- Funciones de carrito (se mantienen igual) ---
+    async function cargarProductos() {
+      try {
+        const res = await fetch("http://127.0.0.1:8000/productos");
+        const data = await res.json();
+        if (data.status === "success") {
+          const contenedor = document.getElementById("productos-container");
+          contenedor.innerHTML = "";
+          data.data.forEach(prod => {
+            const card = document.createElement("div");
+            card.classList.add("producto-card");
+            card.innerHTML = `
+              <img src="/${prod.url}" alt="${prod.nombre}">
+              <h3>${prod.nombre}</h3>
+              <p style="font-size:14px; color:#555; line-height:1.4; min-height:60px;">
+                ${prod.des || "Sin descripción disponible."}
+              </p>
+              <div class="precio">${Number(prod.precio).toFixed(2)} €</div>
+              <button onclick="agregarACesta('${prod.nombre}', ${prod.precio}, '/${prod.url}')">
+                Agregar a la cesta
+              </button>
+            `;
+            contenedor.appendChild(card);
+          });
+        }
+      } catch (error) {
+        console.error("Error al cargar productos:", error);
+      }
+    }
+
+    function agregarACesta(nombre, precio, imagen) {
+      const existente = cesta.find(p => p.nombre === nombre);
+      if (existente) existente.cantidad++;
+      else cesta.push({ nombre, precio, imagen, cantidad: 1 });
+      guardarCesta();
+      actualizarContador();
+    }
+
+    function guardarCesta() { localStorage.setItem("cesta", JSON.stringify(cesta)); }
+    function actualizarContador() {
+      const totalItems = cesta.reduce((sum, p) => sum + p.cantidad, 0);
+      document.getElementById("contador-cesta").textContent = totalItems;
+    }
+    function renderizarCesta() {
+      const contenedor = document.getElementById("cesta");
+      contenedor.innerHTML = `<div style="display:flex; flex-wrap:wrap; gap:40px; justify-content:center; padding:40px;">
+        <div style="flex:2; min-width:300px;">
+            <h2 style="font-family:'Playfair Display',serif; margin-bottom:20px;">Tu Cesta</h2>
+            <div id="lista-cesta"></div>
+            <button onclick="vaciarCesta()" style="margin-top:20px; border:none; background:#ddd; border-radius:8px; padding:8px 16px; cursor:pointer;">Vaciar cesta</button>
+        </div>
+        <div style="flex:1; min-width:250px; background:white; border-radius:12px; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1); height:fit-content;">
+            <h3 style="margin-bottom:16px;">Resumen</h3>
+            <div id="resumen-detalle" style="font-size:15px; line-height:1.6;"></div>
+            <button onclick="procesarCompra()" style="margin-top:20px; width:100%; background:var(--gold); color:white; border:none; border-radius:20px; padding:12px 0; font-weight:bold; cursor:pointer;">Comprar</button>
+        </div>
+    </div>`;
+
+      const lista = document.getElementById("lista-cesta");
+      if (cesta.length === 0) {
+        lista.innerHTML = "<p>Tu cesta está vacía 🛍️</p>";
+        document.getElementById("resumen-detalle").innerHTML = "<p>Total: 0.00 €</p>";
+        actualizarContador();
+        return;
+      }
+
+      cesta.forEach((prod, i) => {
+        const item = document.createElement("div");
+        item.style = "display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; background:white; border-radius:12px; padding:12px; box-shadow:0 2px 8px rgba(0,0,0,0.1);";
+        item.innerHTML = `
+            <div style="display:flex; align-items:center; gap:12px;">
+                <img src="${prod.imagen}" alt="${prod.nombre}" style="width:80px; height:80px; border-radius:8px; object-fit:cover;">
+                <div>
+                    <h4>${prod.nombre}</h4>
+                    <p>${prod.precio.toFixed(2)} €</p>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+                <button onclick="cambiarCantidad(${i}, -1)" style="width:28px; height:28px; border:none; border-radius:50%; background:#ddd; font-weight:bold; cursor:pointer;">−</button>
+                <span style="font-weight:bold; margin:0 6px;">${prod.cantidad}</span>
+                <button onclick="cambiarCantidad(${i}, 1)" style="width:28px; height:28px; border:none; border-radius:50%; background:#ddd; font-weight:bold; cursor:pointer;">+</button>
+                <button onclick="eliminarProducto(${i})" style="background:none; border:none; color:red; font-weight:bold; font-size:18px; cursor:pointer;">✕</button>
+            </div>
+        `;
+        lista.appendChild(item);
+      });
+      actualizarTotal();
+    }
+
+    function cambiarCantidad(index, delta) {
+      cesta[index].cantidad += delta;
+      if (cesta[index].cantidad <= 0) cesta.splice(index, 1);
+      guardarCesta();
+      renderizarCesta();
+      actualizarContador();
+    }
+    function eliminarProducto(index) { cesta.splice(index, 1); guardarCesta(); renderizarCesta(); actualizarContador(); }
+    function vaciarCesta() { cesta = []; guardarCesta(); renderizarCesta(); }
+    function actualizarTotal() {
+      const subtotal = cesta.reduce((sum, p) => sum + p.precio * p.cantidad, 0);
+      const envio = subtotal > 0 ? 5.0 : 0.0;
+      const iva = subtotal * 0.21;
+      const total = subtotal + envio + iva;
+      document.getElementById("resumen-detalle").innerHTML = `
+        <p>Subtotal: ${subtotal.toFixed(2)} €</p>
+        <p>IVA (21%): ${iva.toFixed(2)} €</p>
+        <p>Envío: ${envio.toFixed(2)} €</p>
+        <hr>
+        <p style="font-weight:bold; font-size:18px;">Total: ${total.toFixed(2)} €</p>
+    `;
+    }
+    function procesarCompra() {
+      const popup = document.getElementById("popup-container");
+      popup.style.display = "flex";
+      popup.innerHTML = `<div class="popup-content">
+        <h3>Procesando compra...</h3>
+        <div class="spinner"></div>
+    </div>`;
+      setTimeout(() => {
+        cesta = [];
+        guardarCesta();
+        actualizarContador();
+        popup.innerHTML = `<div class="popup-content"><h3>¡Transacción correcta!</h3></div>`;
+        setTimeout(() => { popup.style.display = "none"; mostrarSeccion("home"); }, 2000);
+      }, 5000);
+    }
+
+    actualizarContador();
+  </script>
+</body>
+
+</html>
